@@ -26,14 +26,15 @@ function belajarpas_build_elementor_layout(): array {
 			'elType'   => 'container',
 			'settings' => [
 				'content_width'            => 'boxed',
-				'boxed_width'              => [ 'unit' => 'px', 'size' => 960 ],
+				'boxed_width'              => [ 'unit' => 'px', 'size' => 880 ],
 				'flex_direction'           => 'column',
 				'flex_align_items'         => 'center',
+				'flex_gap'                 => [ 'unit' => 'px', 'size' => 18, 'column' => '18', 'row' => '18' ],
 				'background_background'    => 'gradient',
 				'background_color'         => '#EEF2FF',
 				'background_color_b'       => '#F8FAFC',
 				'background_gradient_angle'=> [ 'unit' => 'deg', 'size' => 180 ],
-				'padding'                  => [ 'unit' => 'px', 'top' => '72', 'right' => '24', 'bottom' => '64', 'left' => '24', 'isLinked' => false ],
+				'padding'                  => [ 'unit' => 'px', 'top' => '80', 'right' => '24', 'bottom' => '68', 'left' => '24', 'isLinked' => false ],
 			],
 			'elements' => [
 				[
@@ -94,9 +95,10 @@ function belajarpas_build_elementor_layout(): array {
 				'content_width'        => 'boxed',
 				'boxed_width'          => [ 'unit' => 'px', 'size' => 1040 ],
 				'flex_direction'       => 'column',
+				'flex_gap'             => [ 'unit' => 'px', 'size' => 28, 'column' => '28', 'row' => '28' ],
 				'background_background'=> 'classic',
 				'background_color'     => '#FFFFFF',
-				'padding'              => [ 'unit' => 'px', 'top' => '48', 'right' => '24', 'bottom' => '32', 'left' => '24', 'isLinked' => false ],
+				'padding'              => [ 'unit' => 'px', 'top' => '56', 'right' => '24', 'bottom' => '48', 'left' => '24', 'isLinked' => false ],
 			],
 			'elements' => [
 				[
@@ -116,8 +118,11 @@ function belajarpas_build_elementor_layout(): array {
 				[
 					'id'       => 'bpFeatRow',
 					'elType'   => 'container',
+					'isInner'  => true,
 					'settings' => [
+						'content_width'  => 'full',
 						'flex_direction' => 'row',
+						'flex_justify_content' => 'space-between',
 						'flex_wrap'      => 'wrap',
 						'flex_gap'       => [ 'unit' => 'px', 'size' => 20, 'column' => '20', 'row' => '20' ],
 					],
@@ -125,7 +130,9 @@ function belajarpas_build_elementor_layout(): array {
 						[
 							'id'       => 'bpFeatCard1',
 							'elType'   => 'container',
+							'isInner'  => true,
 							'settings' => [
+								'content_width'         => 'full',
 								'width'                 => [ 'unit' => '%', 'size' => 31 ],
 								'width_mobile'          => [ 'unit' => '%', 'size' => 100 ],
 								'background_background' => 'classic',
@@ -150,7 +157,9 @@ function belajarpas_build_elementor_layout(): array {
 						[
 							'id'       => 'bpFeatCard2',
 							'elType'   => 'container',
+							'isInner'  => true,
 							'settings' => [
+								'content_width'         => 'full',
 								'width'                 => [ 'unit' => '%', 'size' => 31 ],
 								'width_mobile'          => [ 'unit' => '%', 'size' => 100 ],
 								'background_background' => 'classic',
@@ -175,7 +184,9 @@ function belajarpas_build_elementor_layout(): array {
 						[
 							'id'       => 'bpFeatCard3',
 							'elType'   => 'container',
+							'isInner'  => true,
 							'settings' => [
+								'content_width'         => 'full',
 								'width'                 => [ 'unit' => '%', 'size' => 31 ],
 								'width_mobile'          => [ 'unit' => '%', 'size' => 100 ],
 								'background_background' => 'classic',
@@ -303,6 +314,9 @@ function belajarpas_setup_front_page(): int {
 
 	if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
+	}
+	if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+		\Elementor\Core\Files\CSS\Post::create( (int) $page_id )->update();
 	}
 
 	return (int) $page_id;

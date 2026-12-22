@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BELAJARPAS_QUIZ_VERSION', '1.0.0' );
+define( 'BELAJARPAS_QUIZ_VERSION', '1.0.1' );
 define( 'BELAJARPAS_QUIZ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BELAJARPAS_QUIZ_URL', plugin_dir_url( __FILE__ ) );
 

@@ -22,6 +22,7 @@
 
     var questions = Array.isArray(config.questions) ? config.questions : [];
     var tiers = Array.isArray(config.tiers) ? config.tiers : [];
+    var submitUrl = typeof config.submitUrl === 'string' ? config.submitUrl : '';
     var engine = window.BelajarPasEngine;
 
     if (!engine || questions.length === 0 || tiers.length === 0) {
@@ -212,13 +213,15 @@
           state.errors = {};
           var score = engine.calculateScore(state.answers);
           var tier = engine.getResultTier(score, tiers);
+          var cleanName = nameVal.trim();
+          var cleanEmail = emailVal.trim();
 
           try {
             window.localStorage.setItem(
               'belajarpas_lead',
               JSON.stringify({
-                name: nameVal.trim(),
-                email: emailVal.trim(),
+                name: cleanName,
+                email: cleanEmail,
                 score: score,
                 tierId: tier ? tier.id : '',
                 completedAt: new Date().toISOString(),
@@ -228,8 +231,36 @@
             // Ignore storage errors.
           }
 
-          state.stage = 'result';
-          render();
+          var submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Menyimpan hasil...';
+          }
+
+          var finish = function () {
+            state.stage = 'result';
+            render();
+          };
+
+          if (submitUrl && typeof window.fetch === 'function') {
+            window
+              .fetch(submitUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  name: cleanName,
+                  email: cleanEmail,
+                  score: score,
+                  tierId: tier ? tier.id : '',
+                  tierTitle: tier ? tier.title : '',
+                  answers: state.answers,
+                }),
+              })
+              .then(finish)
+              .catch(finish);
+          } else {
+            finish();
+          }
         });
       }
     }
@@ -291,10 +322,29 @@
     render();
   }
 
+  function openQuizSection() {
+    document.body.classList.add('bp-quiz-open');
+    var quizSection = document.getElementById('kuis-belajarpas');
+    if (quizSection) {
+      quizSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var rootEl = document.getElementById('belajarpas-quiz-app');
     if (rootEl) {
       initQuiz(rootEl);
     }
+
+    if (window.location.hash === '#kuis-belajarpas') {
+      openQuizSection();
+    }
+
+    document.querySelectorAll('a[href="#kuis-belajarpas"], a[href$="#kuis-belajarpas"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        openQuizSection();
+      });
+    });
   });
 })();
